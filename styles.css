@@ -1580,10 +1580,10 @@ footer {
     transform-origin: 50% 30%
 }
 
-/* Reserve the full response area so all encounters share one stable window. */
+/* Reserve a compact response area so all encounters share one stable window. */
 .sim {
     grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-    height: 680px;
+    height: 550px;
     min-height: 0;
     isolation: isolate
 }
@@ -1760,11 +1760,11 @@ footer {
     .sim {
         height: auto;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: clamp(260px, 70vw, 380px) 680px
+        grid-template-rows: clamp(260px, 70vw, 380px) 550px
     }
 
     .sim-status {
-        height: 680px;
+        height: 550px;
         padding: 20px;
         grid-template-rows: 18px 34px 40px 148px minmax(0, 1fr) 30px 46px
     }
