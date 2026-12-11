@@ -1,20 +1,323 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Raspberry Pi 5 edge AI surveillance research: face recognition, weapon detection and automated access control."><title>IERD Surveillance · Edge AI Research</title><link rel="stylesheet" href="styles.css"><script src="script.js" defer></script></head>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Raspberry Pi 5 edge AI surveillance research: face recognition, weapon detection and automated access control.">
+    <title>IERD Surveillance · Edge AI Research</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><a class="brand logo-slot" href="#" aria-label="Home"><img class="site-logo" src="assets/amd36-logo.svg" alt="AMD 36" width="90" height="76"></a><nav aria-label="Main navigation"><a href="#simulation">Simulation</a><a href="#features">System</a><a href="#research">Research</a><a href="#team">People</a></nav><a class="repo" href="https://github.com/Amd36/Surveillance_system_IERD">View repository</a></header>
-<main id="main">
-<section class="hero wrap"><div><p class="eyebrow">RESEARCH PROTOTYPE<br>IERD, BCSIR</p><h1>Smart<br><span>Surveillance</span><br>System</h1><p class="intro">A device brought to you by researchers at IERD, BCSIR. Combining face recognition, weapon detection and automated access control on a Raspberry Pi.</p><a class="button" href="#simulation">Explore the simulation</a></div><div class="hero-device" aria-label="Illustration of the edge surveillance device"><div class="camera"><i></i><small>PI CAMERA</small></div><div class="connection"></div><div class="board"><div class="chip">EDGE<br><strong>AI</strong></div><div class="pins"></div><span>RASPBERRY PI 5</span></div></div></section>
-<div class="stack wrap"><span>Raspberry Pi 5</span><span>YOLO26 · TensorFlow Lite</span><span>dlib face recognition</span><span>Firebase</span><span>SIM808 GSM</span></div>
-<section id="simulation" class="wrap section"><p class="eyebrow">INTERACTIVE DEMONSTRATION</p><h2 class="simulation-title">Choose a visitor and watch the camera, inference, lock and alert sequence.</h2>
-<div class="case-tabs" role="group" aria-label="Simulated cases"><button data-case="known-safe" aria-pressed="true">Known · No weapon</button><button data-case="known-weapon" aria-pressed="false">Known · Weapon</button><button data-case="unknown-safe" aria-pressed="false">Unknown · No weapon</button><button data-case="unknown-weapon" aria-pressed="false">Unknown · Weapon</button></div>
-<div class="sim"><div class="feed"><div class="feed-top"><span>CAM 01 / ENTRANCE</span><span>SIMULATED FEED</span></div><svg viewBox="0 0 640 390" role="img" aria-label="Illustrated visitor approaching a secured door"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#183042" stroke-width="1"/></pattern></defs><rect width="640" height="390" fill="url(#grid)"/><path d="M0 320H640M60 0V320L0 390M580 0V320L640 390" stroke="#294456" fill="none"/><rect x="427" y="67" width="140" height="253" fill="#060d16" stroke="#47708c" stroke-width="3"/><g id="door"><rect x="427" y="67" width="140" height="253" rx="3" fill="#101f2b" stroke="#47708c" stroke-width="3"/><path d="M440 80H554V307H440Z" fill="none" stroke="#264359"/><circle cx="454" cy="203" r="4" fill="#79c7ff"/></g><g id="visitor" class="offstage"><ellipse cx="264" cy="350" rx="48" ry="8" fill="#02070b" opacity=".5"/><circle cx="264" cy="126" r="28" fill="#bdd3e5"/><path d="M237 177Q264 165 291 177L295 252Q264 262 233 252Z" fill="#527c9d"/><path d="M239 184L222 224L218 259M289 184L307 221L323 247" stroke="#bdd3e5" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M248 258L244 331M280 258L285 331" stroke="#41627e" stroke-width="18" stroke-linecap="round"/><path d="M244 338H231M285 338H299" stroke="#91adc3" stroke-width="12" stroke-linecap="round"/><g id="weapon" hidden><path d="M318 236H354V247H335V264H324V247H318Z" fill="#d9e3ee"/></g><g id="weapon-detection" hidden><rect x="310" y="229" width="53" height="44" rx="4" fill="none" stroke="#f0c964" stroke-width="2"/></g><g id="recognition" hidden><rect id="face-box" x="225" y="87" width="78" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><text id="face-label" x="225" y="76" fill="currentColor" font-size="13" font-family="monospace">PROCESSING</text></g></g><g id="caution" hidden transform="translate(337 194) scale(.9)"><path d="M0 -25L28 25H-28Z" fill="#eac45c"/><text x="0" y="14" text-anchor="middle" font-size="30" font-weight="bold" fill="#211a06">!</text></g></svg><div class="feed-bottom"><span id="scene-label">Known person / no weapon</span><span>FULL SYSTEM</span></div></div>
-<aside class="sim-status"><p class="eyebrow">POLICY CONTROLLER</p><h3 id="lock-state">CLOSED</h3><p id="reason">Ready to run this encounter.</p><dl><div><dt>Identity</dt><dd id="identity">Waiting</dd></div><div><dt>Weapon scan</dt><dd id="scan">Waiting</dd></div><div><dt>GSM SMS</dt><dd id="sms">Standby</dd></div><div><dt>Call alert</dt><dd id="call">Disabled</dd></div></dl><div class="response-slot" aria-live="polite"><button id="scan-success" class="scan-success" type="button" disabled hidden>✓ No weapon detected</button><div id="hold-status" hidden><label for="hold-progress">Security hold</label><progress id="hold-progress" value="0" max="5">0 of 5 seconds</progress></div><div id="outgoing" class="outgoing" hidden><strong>⚠ Threat detected</strong><span id="outgoing-sms">SMS to registered contact</span><span id="outgoing-call">Call to registered contact</span></div></div><label class="toggle"><input id="call-enabled" type="checkbox" checked> Include call alert</label><button id="run" class="button">Run encounter</button></aside></div>
-<div id="events" class="events"><div class="step-lane"><p id="current-step-label" class="step-label">CURRENT STEP</p><ol id="step-current" aria-live="polite"></ol></div><div class="step-lane"><p class="step-label">COMPLETED STEPS</p><ol id="step-history"></ol></div></div></section>
-<section id="features" class="wrap section"><p class="eyebrow">FROM CAMERA TO RESPONSE</p><h2>A complete edge workflow.</h2><div class="workflow-scroll"><div class="flow" aria-label="System workflow"><span><b>Camera<br>Capture</b></span><i aria-hidden="true">→</i><span><b>Face + weapon<br>Inference</b></span><i aria-hidden="true">→</i><span><b>Access<br>Policy</b></span><i aria-hidden="true">→</i><span><b>Lock + GSM<br>Response</b></span></div></div><div class="features"><article><span class="feature-mark">◎</span><h3>Identity-aware access</h3><p>dlib-based face recognition matches against Firebase-stored embeddings. Enrolled identities are authorized; repeated confirmations and fresh weapon observations govern access.</p></article><article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V5h6M21 5h6v6M27 21v6h-6M11 27H5v-6"/><circle cx="16" cy="16" r="6"/><path d="M16 7v5m0 8v5M7 16h5m8 0h5"/></svg></span><h3>Real-time weapon detection</h3><p>A YOLO26 TensorFlow Lite model runs on the Raspberry Pi 5. Configured weapon classes, including pistol, rifle and knife, override identity and close the lock.</p></article><article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="14" width="18" height="14" rx="3"/><path d="M11 14V9a5 5 0 0 1 10 0v5M16 20v3"/></svg></span><h3>Automatic lock control</h3><p>A GPIO-controlled relay and indicator LED follow a single access-policy controller. Timed access, weapon holds and fail-secure behavior govern the commanded state.</p></article><article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h19v14H10l-5 4v-4H3Z"/><path d="M9 10h8M9 14h5M24 16l4 4-3 3c-5 0-10-5-10-10l3-3 4 4-2 2 2 2Z"/></svg></span><h3>GSM SMS &amp; call alerts</h3><p>Full System can queue an SMS through SIM808 and optionally place a timed call. Episode rearming and cooldown prevent repeated alerts from continuous detection.</p></article><article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="16" height="16" rx="3"/><path d="M12 2v6m8-6v6M12 24v6m8-6v6M2 12h6m-6 8h6m16-8h6m-6 8h6M12 12h8v8h-8Z"/></svg></span><h3>Independent edge inference</h3><p>One Picamera2 capture owner supplies independent face and weapon workers. A slow inference worker does not block the other worker or camera capture.</p></article><article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="26" height="19" rx="3"/><path d="M11 29h10M16 23v6M7 17l5-5 4 3 8-7"/></svg></span><h3>Touchscreen monitoring</h3><p>An 800 × 480 interface presents annotated video, detections, inference timings, policy state and alert results. Camera or inference faults command the lock closed.</p></article></div><p><a href="https://github.com/Amd36/Surveillance_system_IERD#readme">Read the system documentation.</a></p></section>
-<section id="research" class="wrap section"><p class="eyebrow">RESEARCH &amp; EVIDENCE</p><h2>Models &amp; results.</h2><article class="model-section"><p class="eyebrow">FACE RECOGNITION</p><h3>Face recognition model</h3><p class="model-description">dlib · Face embeddings</p><div class="research-assets"><figure><div class="asset-placeholder">Reference image</div><figcaption>Enrolled reference image · To be added</figcaption></figure><figure><div class="asset-placeholder">Recognition image</div><figcaption>Annotated recognition frame · To be added</figcaption></figure><figure class="wide"><div class="asset-placeholder graph">Graphs &amp; charts</div><figcaption>Face recognition evaluation results · To be added</figcaption></figure></div><p class="credit">Image sources, evaluation data and acknowledgments to be added.</p></article><article class="model-section"><p class="eyebrow">WEAPON DETECTION</p><h3>Custom YOLO26 model</h3><p class="model-description">Custom training · Weapon detection</p><div class="research-assets"><figure class="wide"><div class="asset-placeholder graph">Training graphs</div><figcaption>Training and validation curves · To be added</figcaption></figure><figure><div class="asset-placeholder">Evaluation charts</div><figcaption>Model evaluation findings · To be added</figcaption></figure><figure><div class="asset-placeholder">Detection images</div><figcaption>Annotated weapon detections · To be added</figcaption></figure></div><p class="credit">Dataset credit: name, creators, source, version, license and citation to be added.</p></article><div class="video-placeholder"><span class="play" aria-hidden="true">▷</span><div><h3>See the prototype in action</h3><p>Hardware demonstration video coming soon. Explore the interactive simulation above in the meantime.</p></div></div></section>
-<section class="publication wrap section"><p class="eyebrow">PUBLICATION</p><span class="badge">Awaiting reviews</span><h2>IoT-Based Edge AI Surveillance System Using Deep Learning for Real-Time Threat Detection and Automated Response</h2><p class="authors">Junayed Ahmed · Afnan Islam</p><p>Corresponding author: Md Mahedi Hasan</p><dl class="paper-meta"><div><dt>Journal</dt><dd>Engineering Applications of Artificial Intelligence</dd></div><div><dt>Manuscript number</dt><dd>EAAI-26-11389</dd></div><div><dt>Publisher</dt><dd>Elsevier</dd></div></dl></section>
-<section id="team" class="wrap section"><p class="eyebrow">COLLABORATION</p><h2>The people behind the project.</h2><div class="people"><article><span class="portrait-frame"><img class="portrait portrait-junayed" src="assets/junayed-ahmed.jpg" alt="Junayed Ahmed" width="160" height="160" loading="lazy"></span><h3>Junayed Ahmed</h3><p>Author</p><p class="current-post" data-person="junayed">Research Assistant<br>AVIS Research Lab, RME, DU</p><a class="profile-button" href="https://avis-res-lab.github.io/members/12-junayed-ahmed.html" target="_blank" rel="noopener noreferrer" aria-label="View Junayed Ahmed’s profile">View profile</a></article><article><span class="portrait-frame"><img class="portrait portrait-afnan" src="assets/afnan-islam.png" alt="Mirza Afnan Islam" width="160" height="160" loading="lazy"></span><h3>Mirza Afnan Islam</h3><p>Collaborator · Author as Afnan Islam</p><p class="current-post" data-person="afnan">Junior Research Assistant<br>ELITE Research Lab LLC</p><a class="profile-button" href="https://www.linkedin.com/in/mirza-afnan-islam/" target="_blank" rel="noopener noreferrer" aria-label="View Mirza Afnan Islam’s profile">View profile</a></article><article><span class="portrait-frame"><img class="portrait portrait-mahedi" src="assets/mahedi-hasan.png" alt="Md Mahedi Hasan" width="160" height="160" loading="lazy"></span><h3>Md Mahedi Hasan</h3><p>Supervisor · Corresponding author</p><p class="current-post">Scientific Officer<br>IERD, BCSIR</p><a class="profile-button" href="https://ierd.bcsir.gov.bd/pages/officers/%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%A6%E0%A7%80-%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8-6a0ecf-6922def8933eb65569e1ecbb" target="_blank" rel="noopener noreferrer" aria-label="View Md Mahedi Hasan’s profile">View profile</a></article></div></section>
-</main><footer class="wrap"><div class="made-by"><span>Made by</span><a href="https://avis-res-lab.github.io/members/12-junayed-ahmed.html" target="_blank" rel="noopener noreferrer" aria-label="View Junayed Ahmed’s profile"><img src="assets/amd36-logo.svg" alt="AMD 36" width="70" height="60"></a></div><a href="https://github.com/Amd36/Surveillance_system_IERD">Explore the source on GitHub</a></footer>
-</body></html>
+    <a class="skip" href="#main">Skip to content</a>
+    <header><a class="brand logo-slot" href="#" aria-label="Home"><img class="site-logo" src="assets/amd36-logo.svg"
+                alt="AMD 36" width="90" height="76"></a>
+        <nav aria-label="Main navigation"><a href="#simulation">Simulation</a><a href="#features">System</a><a
+                href="#research">Research</a><a href="#team">People</a></nav><a class="repo"
+            href="https://github.com/Amd36/Surveillance_system_IERD">View repository</a>
+    </header>
+    <main id="main">
+        <section class="hero wrap">
+            <div>
+                <p class="eyebrow">RESEARCH PROTOTYPE<br>IERD, BCSIR</p>
+                <h1>Smart<br><span>Surveillance</span><br>System</h1>
+                <p class="intro">A device brought to you by researchers at IERD, BCSIR. Combining face recognition,
+                    weapon detection and automated access control on a Raspberry Pi.</p><a class="button"
+                    href="#simulation">Explore the simulation</a>
+            </div>
+            <div class="hero-device" aria-label="Illustration of the edge surveillance device">
+                <div class="camera"><i></i><small>PI CAMERA</small></div>
+                <div class="connection"></div>
+                <div class="board">
+                    <div class="chip">EDGE<br><strong>AI</strong></div>
+                    <div class="pins"></div><span>RASPBERRY PI 5</span>
+                </div>
+            </div>
+        </section>
+        <div class="stack wrap"><span>Raspberry Pi 5</span><span>YOLO26 · TensorFlow Lite</span><span>dlib face
+                recognition</span><span>Firebase</span><span>SIM808 GSM</span></div>
+        <section id="simulation" class="wrap section">
+            <p class="eyebrow">INTERACTIVE DEMONSTRATION</p>
+            <h2 class="simulation-title">Choose a visitor and watch the camera, inference, lock and alert sequence.</h2>
+            <div class="case-tabs" role="group" aria-label="Simulated cases"><button data-case="known-safe"
+                    aria-pressed="true">Known · No weapon</button><button data-case="known-weapon"
+                    aria-pressed="false">Known · Weapon</button><button data-case="unknown-safe"
+                    aria-pressed="false">Unknown · No weapon</button><button data-case="unknown-weapon"
+                    aria-pressed="false">Unknown · Weapon</button></div>
+            <div class="sim">
+                <div class="feed">
+                    <div class="feed-top"><span>CAM 01 / ENTRANCE</span><span>SIMULATED FEED</span></div><svg
+                        viewBox="0 0 640 390" role="img" aria-label="Illustrated visitor approaching a secured door">
+                        <defs>
+                            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                                <path d="M32 0H0V32" fill="none" stroke="#183042" stroke-width="1" />
+                            </pattern>
+                        </defs>
+                        <rect width="640" height="390" fill="url(#grid)" />
+                        <path d="M0 320H640M60 0V320L0 390M580 0V320L640 390" stroke="#294456" fill="none" />
+                        <rect x="427" y="67" width="140" height="253" fill="#060d16" stroke="#47708c"
+                            stroke-width="3" />
+                        <g id="door">
+                            <rect x="427" y="67" width="140" height="253" rx="3" fill="#101f2b" stroke="#47708c"
+                                stroke-width="3" />
+                            <path d="M440 80H554V307H440Z" fill="none" stroke="#264359" />
+                            <circle cx="454" cy="203" r="4" fill="#79c7ff" />
+                        </g>
+                        <g id="visitor" class="offstage">
+                            <ellipse cx="264" cy="350" rx="48" ry="8" fill="#02070b" opacity=".5" />
+                            <circle cx="264" cy="126" r="28" fill="#bdd3e5" />
+                            <path d="M237 177Q264 165 291 177L295 252Q264 262 233 252Z" fill="#527c9d" />
+                            <path d="M239 184L222 224L218 259M289 184L307 221L323 247" stroke="#bdd3e5"
+                                stroke-width="13" stroke-linecap="round" fill="none" />
+                            <path d="M248 258L244 331M280 258L285 331" stroke="#41627e" stroke-width="18"
+                                stroke-linecap="round" />
+                            <path d="M244 338H231M285 338H299" stroke="#91adc3" stroke-width="12"
+                                stroke-linecap="round" />
+                            <g id="weapon" hidden>
+                                <path d="M318 236H354V247H335V264H324V247H318Z" fill="#d9e3ee" />
+                            </g>
+                            <g id="weapon-detection" hidden>
+                                <rect x="310" y="229" width="53" height="44" rx="4" fill="none" stroke="#f0c964"
+                                    stroke-width="2" />
+                            </g>
+                            <g id="recognition" hidden>
+                                <rect id="face-box" x="225" y="87" width="78" height="80" rx="6" fill="none"
+                                    stroke="currentColor" stroke-width="2" /><text id="face-label" x="225" y="76"
+                                    fill="currentColor" font-size="13" font-family="monospace">PROCESSING</text>
+                            </g>
+                        </g>
+                        <g id="caution" hidden transform="translate(337 194) scale(.9)">
+                            <path d="M0 -25L28 25H-28Z" fill="#eac45c" /><text x="0" y="14" text-anchor="middle"
+                                font-size="30" font-weight="bold" fill="#211a06">!</text>
+                        </g>
+                    </svg>
+                    <div class="feed-bottom"><span id="scene-label">Known person / no weapon</span><span>FULL
+                            SYSTEM</span></div>
+                </div>
+                <aside class="sim-status">
+                    <p class="eyebrow">POLICY CONTROLLER</p>
+                    <h3 id="lock-state">CLOSED</h3>
+                    <p id="reason">Ready to run this encounter.</p>
+                    <dl>
+                        <div>
+                            <dt>Identity</dt>
+                            <dd id="identity">Waiting</dd>
+                        </div>
+                        <div>
+                            <dt>Weapon scan</dt>
+                            <dd id="scan">Waiting</dd>
+                        </div>
+                        <div>
+                            <dt>GSM SMS</dt>
+                            <dd id="sms">Standby</dd>
+                        </div>
+                        <div>
+                            <dt>Call alert</dt>
+                            <dd id="call">Disabled</dd>
+                        </div>
+                    </dl>
+                    <div class="response-slot" aria-live="polite"><button id="scan-success" class="scan-success"
+                            type="button" disabled hidden>✓ No weapon detected</button>
+                        <div id="hold-status" hidden><label for="hold-progress">Security hold</label><progress
+                                id="hold-progress" value="0" max="5">0 of 5 seconds</progress></div>
+                        <div id="outgoing" class="outgoing" hidden><strong>⚠ Threat detected</strong><span
+                                id="outgoing-sms">SMS to registered contact</span><span id="outgoing-call">Call to
+                                registered contact</span></div>
+                    </div><label class="toggle"><input id="call-enabled" type="checkbox" checked> Include call
+                        alert</label><button id="run" class="button">Run encounter</button>
+                </aside>
+            </div>
+            <div id="events" class="events">
+                <div class="step-lane">
+                    <p id="current-step-label" class="step-label">CURRENT STEP</p>
+                    <ol id="step-current" aria-live="polite"></ol>
+                </div>
+                <div class="step-lane">
+                    <p class="step-label">COMPLETED STEPS</p>
+                    <ol id="step-history"></ol>
+                </div>
+            </div>
+        </section>
+        <section id="features" class="wrap section">
+            <p class="eyebrow">FROM CAMERA TO RESPONSE</p>
+            <h2>A complete edge workflow.</h2>
+            <div class="workflow-scroll">
+                <div class="flow" aria-label="System workflow"><span><b>Camera<br>Capture</b></span><i
+                        aria-hidden="true">→</i><span><b>Face + weapon<br>Inference</b></span><i
+                        aria-hidden="true">→</i><span><b>Access<br>Policy</b></span><i
+                        aria-hidden="true">→</i><span><b>Lock + GSM<br>Response</b></span></div>
+            </div>
+            <div class="features">
+                <article><span class="feature-mark">◎</span>
+                    <h3>Identity-aware access</h3>
+                    <p>dlib-based face recognition matches against Firebase-stored embeddings. Enrolled identities are
+                        authorized; repeated confirmations and fresh weapon observations govern access.</p>
+                </article>
+                <article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 11V5h6M21 5h6v6M27 21v6h-6M11 27H5v-6" />
+                            <circle cx="16" cy="16" r="6" />
+                            <path d="M16 7v5m0 8v5M7 16h5m8 0h5" />
+                        </svg></span>
+                    <h3>Real-time weapon detection</h3>
+                    <p>A YOLO26 TensorFlow Lite model runs on the Raspberry Pi 5. Configured weapon classes, including
+                        pistol, rifle and knife, override identity and close the lock.</p>
+                </article>
+                <article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="7" y="14" width="18" height="14" rx="3" />
+                            <path d="M11 14V9a5 5 0 0 1 10 0v5M16 20v3" />
+                        </svg></span>
+                    <h3>Automatic lock control</h3>
+                    <p>A GPIO-controlled relay and indicator LED follow a single access-policy controller. Timed access,
+                        weapon holds and fail-secure behavior govern the commanded state.</p>
+                </article>
+                <article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 5h19v14H10l-5 4v-4H3Z" />
+                            <path d="M9 10h8M9 14h5M24 16l4 4-3 3c-5 0-10-5-10-10l3-3 4 4-2 2 2 2Z" />
+                        </svg></span>
+                    <h3>GSM SMS &amp; call alerts</h3>
+                    <p>Full System can queue an SMS through SIM808 and optionally place a timed call. Episode rearming
+                        and cooldown prevent repeated alerts from continuous detection.</p>
+                </article>
+                <article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="8" y="8" width="16" height="16" rx="3" />
+                            <path d="M12 2v6m8-6v6M12 24v6m8-6v6M2 12h6m-6 8h6m16-8h6m-6 8h6M12 12h8v8h-8Z" />
+                        </svg></span>
+                    <h3>Independent edge inference</h3>
+                    <p>One Picamera2 capture owner supplies independent face and weapon workers. A slow inference worker
+                        does not block the other worker or camera capture.</p>
+                </article>
+                <article><span class="feature-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="26" height="19" rx="3" />
+                            <path d="M11 29h10M16 23v6M7 17l5-5 4 3 8-7" />
+                        </svg></span>
+                    <h3>Touchscreen monitoring</h3>
+                    <p>An 800 × 480 interface presents annotated video, detections, inference timings, policy state and
+                        alert results. Camera or inference faults command the lock closed.</p>
+                </article>
+            </div>
+            <p><a href="https://github.com/Amd36/Surveillance_system_IERD#readme">Read the system documentation.</a></p>
+        </section>
+        <section id="research" class="wrap section">
+            <p class="eyebrow">RESEARCH &amp; EVIDENCE</p>
+            <h2>Models &amp; results.</h2>
+            <article class="model-section">
+                <p class="eyebrow">FACE RECOGNITION</p>
+                <h3>Face recognition model</h3>
+                <p class="model-description">dlib · Face embeddings</p>
+                <div class="research-assets">
+                    <figure>
+                        <div class="asset-placeholder">Reference image</div>
+                        <figcaption>Enrolled reference image · To be added</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="asset-placeholder">Recognition image</div>
+                        <figcaption>Annotated recognition frame · To be added</figcaption>
+                    </figure>
+                    <figure class="wide">
+                        <div class="asset-placeholder graph">Graphs &amp; charts</div>
+                        <figcaption>Face recognition evaluation results · To be added</figcaption>
+                    </figure>
+                </div>
+                <p class="credit">Image sources, evaluation data and acknowledgments to be added.</p>
+            </article>
+            <article class="model-section">
+                <p class="eyebrow">WEAPON DETECTION</p>
+                <h3>Custom YOLO26 model</h3>
+                <p class="model-description">Custom training · Weapon detection</p>
+                <div class="research-assets">
+                    <figure class="wide">
+                        <div class="asset-placeholder graph">Training graphs</div>
+                        <figcaption>Training and validation curves · To be added</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="asset-placeholder">Evaluation charts</div>
+                        <figcaption>Model evaluation findings · To be added</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="asset-placeholder">Detection images</div>
+                        <figcaption>Annotated weapon detections · To be added</figcaption>
+                    </figure>
+                </div>
+                <p class="credit">Dataset credit: name, creators, source, version, license and citation to be added.</p>
+            </article>
+            <div class="video-placeholder"><span class="play" aria-hidden="true">▷</span>
+                <div>
+                    <h3>See the prototype in action</h3>
+                    <p>Hardware demonstration video coming soon. Explore the interactive simulation above in the
+                        meantime.</p>
+                </div>
+            </div>
+        </section>
+        <section class="publication wrap section">
+            <p class="eyebrow">PUBLICATION</p><span class="badge">Awaiting reviews</span>
+            <h2>IoT-Based Edge AI Surveillance System Using Deep Learning for Real-Time Threat Detection and Automated
+                Response</h2>
+            <p class="authors">Junayed Ahmed · Afnan Islam</p>
+            <p>Corresponding author: Md Mahedi Hasan</p>
+            <dl class="paper-meta">
+                <div>
+                    <dt>Journal</dt>
+                    <dd>Engineering Applications of Artificial Intelligence</dd>
+                </div>
+                <div>
+                    <dt>Manuscript number</dt>
+                    <dd>EAAI-26-11389</dd>
+                </div>
+                <div>
+                    <dt>Publisher</dt>
+                    <dd>Elsevier</dd>
+                </div>
+            </dl>
+        </section>
+        <section id="team" class="wrap section">
+            <p class="eyebrow">COLLABORATION</p>
+            <h2>The people behind the project.</h2>
+            <div class="people">
+                <article><span class="portrait-frame"><img class="portrait portrait-junayed"
+                            src="assets/junayed-ahmed.jpg" alt="Junayed Ahmed" width="160" height="160"
+                            loading="lazy"></span>
+                    <h3>Junayed Ahmed</h3>
+                    <p>Author</p>
+                    <p class="current-post" data-person="junayed">Research Assistant<br>AVIS Research Lab, RME, DU</p><a
+                        class="profile-button" href="https://avis-res-lab.github.io/members/12-junayed-ahmed.html"
+                        target="_blank" rel="noopener noreferrer" aria-label="View Junayed Ahmed’s profile">View
+                        profile</a>
+                </article>
+                <article><span class="portrait-frame"><img class="portrait portrait-afnan" src="assets/afnan-islam.png"
+                            alt="Mirza Afnan Islam" width="160" height="160" loading="lazy"></span>
+                    <h3>Mirza Afnan Islam</h3>
+                    <p>Collaborator · Author as Afnan Islam</p>
+                    <p class="current-post" data-person="afnan">Junior Research Assistant<br>ELITE Research Lab LLC</p>
+                    <a class="profile-button" href="https://www.linkedin.com/in/mirza-afnan-islam/" target="_blank"
+                        rel="noopener noreferrer" aria-label="View Mirza Afnan Islam’s profile">View profile</a>
+                </article>
+                <article><span class="portrait-frame"><img class="portrait portrait-mahedi"
+                            src="assets/mahedi-hasan.png" alt="Md Mahedi Hasan" width="160" height="160"
+                            loading="lazy"></span>
+                    <h3>Md Mahedi Hasan</h3>
+                    <p>Supervisor · Corresponding author</p>
+                    <p class="current-post">Scientific Officer<br>IERD, BCSIR</p><a class="profile-button"
+                        href="https://ierd.bcsir.gov.bd/pages/officers/%E0%A6%AE%E0%A7%87%E0%A6%B9%E0%A7%87%E0%A6%A6%E0%A7%80-%E0%A6%B9%E0%A6%BE%E0%A6%B8%E0%A6%BE%E0%A6%A8-6a0ecf-6922def8933eb65569e1ecbb"
+                        target="_blank" rel="noopener noreferrer" aria-label="View Md Mahedi Hasan’s profile">View
+                        profile</a>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap">
+        <div class="made-by"><span>Made by</span><a href="https://avis-res-lab.github.io/members/12-junayed-ahmed.html"
+                target="_blank" rel="noopener noreferrer" aria-label="View Junayed Ahmed’s profile"><img
+                    src="assets/amd36-logo.svg" alt="AMD 36" width="70" height="60"></a></div><a
+            href="https://github.com/Amd36/Surveillance_system_IERD">Explore the source on GitHub</a>
+    </footer>
+</body>
+
+</html>
