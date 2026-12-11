@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 680" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">AMD 36 monogram</title>
+  <desc id="desc">An angular A shares its descending stem with a flowing M. An open, curved D sweeps into a long diagonal baseline. The number 36 sits beside the A crossbar.</desc>
+  <g stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 405 358 94 304 584"/>
+    <path d="M321 432 C336 484 350 520 375 514 C403 508 449 451 484 416"/>
+    <path d="M484 416V566"/>
+    <path d="M484 416 C548 410 642 452 673 493 C731 567 572 582 122 652"/>
+  </g>
+  <path d="M191.158 282H654" stroke="currentColor" stroke-width="16" stroke-linecap="butt"/>
+  <path d="M170.746 305 212.443 258" stroke="currentColor" stroke-width="16" stroke-linecap="butt"/>
+  <g stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M654 282 H686 L671 314 C691 311 702 325 691 340 C682 352 665 351 654 343"/>
+    <path d="M743 286 C724 291 711 309 711 329 C711 349 737 355 745 339 C754 320 724 309 713 326"/>
+  </g>
+</svg>
